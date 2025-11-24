@@ -12,12 +12,19 @@ const Login = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const { user, guestId, loading } = useSelector((state) => state.auth);
+  const { user, guestId, loading ,error} = useSelector((state) => state.auth);
   const { cart } = useSelector((state) => state.cart);
 
   // Get redirect parameter and check if it's checkout or something
   const redirect = new URLSearchParams(location.search).get("redirect") || "/";
   const isCheckoutRedirect = redirect.includes("checkout");
+
+useEffect(() => {
+  if (error) {
+    alert(error);
+  }
+}, [error]);
+
 
   useEffect(() => {
     if (user) {
@@ -35,7 +42,8 @@ const Login = () => {
     e.preventDefault();
     // console.log("user login", { email, password });
 
-    dispatch(loginUser({ email, password }));
+    const res = dispatch(loginUser({ email, password }));
+    console.log("res", res);
   };
 
   return (

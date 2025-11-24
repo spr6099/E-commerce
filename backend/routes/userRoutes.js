@@ -21,7 +21,7 @@ router.post("/register", async (req, res) => {
 
     // create JWT payload
     const payload = { user: { id: user._id, role: user.role } };
-
+    console.log("payload", payload);
     // sign and return the token along with user data
     jwt.sign(
       payload,
@@ -58,11 +58,11 @@ router.post("/login", async (req, res) => {
     // Find the user by email
     let user = await User.findOne({ email });
 
-    if (!user) return res.status(400).json({ message: "Invalid Credentials" });
+    if (!user) return res.status(400).json({ message: "User not find..pls register" });
     const isMatch = await user.matchPassword(password);
 
     if (!isMatch)
-      return res.status(400).json({ message: "Invalid Credentials" });
+      return res.status(400).json({ message: "Conform your Password" });
 
     // create JWT payload
     const payload = { user: { id: user._id, role: user.role } };

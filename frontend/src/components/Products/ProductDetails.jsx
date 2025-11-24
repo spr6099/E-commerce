@@ -80,7 +80,7 @@ const ProductDetails = ({ productId }) => {
     return <p>Error: {error}</p>;
   }
 
-  console.log(selectedProduct);
+  // console.log(selectedProduct);
 
   return (
     <div className="p-6">
